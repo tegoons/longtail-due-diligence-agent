@@ -1,0 +1,153 @@
+{
+  "project": "LongTail Due-Diligence Agent",
+  "generatedAt": "2026-12-05T19:14:00.610Z",
+  "input": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+  "token": {
+    "name": "Bonk (BONK)",
+    "coinGeckoId": "bonk",
+    "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "categories": [
+      "BNB Chain Ecosystem",
+      "Solana Ecosystem",
+      "Polygon Ecosystem",
+      "Meme",
+      "Arbitrum Ecosystem",
+      "Ethereum Ecosystem",
+      "Aptos Ecosystem",
+      "Dog-Themed",
+      "Solana Meme",
+      "Neon Ecosystem",
+      "GMCI Meme Index",
+      "GMCI Index",
+      "Made in USA",
+      "Unichain Ecosystem",
+      "Coinbase 50 Index",
+      "4chan-Themed"
+    ]
+  },
+  "market": {
+    "priceUsd": 0.0000017,
+    "marketCapUsd": 149572690,
+    "fdvUsd": 149572690,
+    "volume24hUsd": 39191274,
+    "change24hPct": -13.1819,
+    "change7dPct": -18.19501,
+    "athUsd": 0.00005825,
+    "athChangePct": -97.08189,
+    "circulatingSupply": 87994263048727,
+    "totalSupply": 87994263048729,
+    "maxSupply": 87995282867000.55
+  },
+  "history": {
+    "points": 169,
+    "volatilityPerStepPct": 1.3681519878359802,
+    "drawdownFrom7dHighPct": -23.782302008906825,
+    "high7d": 0.0000022325841823329627,
+    "low7d": 0.000001632557076880011
+  },
+  "peers": [
+    {
+      "id": "dogecoin",
+      "symbol": "DOGE",
+      "price": 0.0434118,
+      "marketCap": 6815262150,
+      "change24h": -20.27058
+    },
+    {
+      "id": "shiba-inu",
+      "symbol": "SHIB",
+      "price": 0.00000291,
+      "marketCap": 1715101641,
+      "change24h": -12.34504
+    },
+    {
+      "id": "pepe",
+      "symbol": "PEPE",
+      "price": 0.00000296,
+      "marketCap": 1248762502,
+      "change24h": -6.2683
+    },
+    {
+      "id": "memecore",
+      "symbol": "M",
+      "price": 0.451304,
+      "marketCap": 1040573382,
+      "change24h": -23.17942
+    },
+    {
+      "id": "bianrensheng",
+      "symbol": "币安人生",
+      "price": 0.477256,
+      "marketCap": 477365207,
+      "change24h": 7.83133
+    }
+  ],
+  "onchain": null,
+  "solana": {
+    "mintInfo": {
+      "mintAuthority": null,
+      "freezeAuthority": null,
+      "decimals": 5,
+      "supplyRaw": "8799426304584181913",
+      "supply": 87994263045841.81,
+      "program": "spl-token"
+    },
+    "holders": null
+  },
+  "flags": [
+    {
+      "level": "OK",
+      "flag": "Mint authority is null — supply cannot be increased by a mint key",
+      "evidence": "mintAuthority = null (Solana RPC getAccountInfo)"
+    },
+    {
+      "level": "OK",
+      "flag": "Freeze authority is null — accounts cannot be frozen by an authority",
+      "evidence": "freezeAuthority = null (Solana RPC getAccountInfo)"
+    },
+    {
+      "level": "OK",
+      "flag": "24h volume is 26.20% of market cap",
+      "evidence": "CoinGecko market_data total_volume / market_cap"
+    }
+  ],
+  "score": 100,
+  "verdict": "NO STRUCTURAL RED FLAGS FOUND — market risk still applies",
+  "sources": [
+    {
+      "figure": "Mint -> CoinGecko coin id resolution",
+      "url": "https://api.coingecko.com/api/v3/coins/solana/contract/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "value": "bonk"
+    },
+    {
+      "figure": "Coin identity, categories, market data",
+      "url": "https://api.coingecko.com/api/v3/coins/bonk?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false&sparkline=false",
+      "value": "bonk"
+    },
+    {
+      "figure": "7d price history, volatility, drawdown",
+      "url": "https://api.coingecko.com/api/v3/coins/bonk/market_chart?vs_currency=usd&days=7",
+      "value": "169 points"
+    },
+    {
+      "figure": "Category id mapping (CoinGecko categories list)",
+      "url": "https://api.coingecko.com/api/v3/coins/categories/list",
+      "value": "859 categories"
+    },
+    {
+      "figure": "Same-category comparables (Meme)",
+      "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&category=meme-token&order=market_cap_desc&per_page=5&page=1",
+      "value": "dogecoin, shiba-inu, pepe, memecore, bianrensheng"
+    },
+    {
+      "figure": "Mint authority, freeze authority, decimals, supply (Solana RPC)",
+      "url": "https://api.mainnet-beta.solana.com #getAccountInfo",
+      "value": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+    }
+  ],
+  "notes": [
+    "CoinGecko Onchain endpoints require an API key (returned 401 without one in our tests on 5 Dec 2026). Set COINGECKO_API_KEY (free Demo key, or the complimentary Analyst key from the hackathon form) to enable pool-level data. Core memo below uses the keyless public API + Solana RPC.",
+    "Holder concentration unavailable: Solana RPC 403 for getTokenLargestAccounts"
+  ],
+  "attribution": "Market data powered by CoinGecko API. On-chain mint & holder data from Solana mainnet JSON-RPC."
+}

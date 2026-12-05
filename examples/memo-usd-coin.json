@@ -1,0 +1,180 @@
+{
+  "project": "LongTail Due-Diligence Agent",
+  "generatedAt": "2026-12-05T19:15:13.086Z",
+  "input": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "token": {
+    "name": "USDC (USDC)",
+    "coinGeckoId": "usd-coin",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "categories": [
+      "Stablecoins",
+      "USD Stablecoin",
+      "Solana Ecosystem",
+      "Avalanche Ecosystem",
+      "Polygon Ecosystem",
+      "Near Protocol Ecosystem",
+      "Arbitrum Ecosystem",
+      "Celo Ecosystem",
+      "Ethereum Ecosystem",
+      "XDC Ecosystem",
+      "Cronos Ecosystem",
+      "Algorand Ecosystem",
+      "Optimism Ecosystem",
+      "Aptos Ecosystem",
+      "ZkSync Ecosystem",
+      "Sui Ecosystem",
+      "Base Ecosystem",
+      "Injective Ecosystem",
+      "Starknet Ecosystem",
+      "Hedera Ecosystem",
+      "Stellar Ecosystem",
+      "XRP Ledger Ecosystem",
+      "X Layer Ecosystem",
+      "Hyperliquid Ecosystem",
+      "Sonic Ecosystem",
+      "Fiat-backed Stablecoin",
+      "Sei Network Ecosystem",
+      "World Chain Ecosystem",
+      "Morph L2 Ecosystem",
+      "World Liberty Financial Portfolio",
+      "Ink Ecosystem",
+      "Made in USA",
+      "Unichain Ecosystem",
+      "HyperEVM Ecosystem",
+      "Plume Network Ecosystem",
+      "Plasma Ecosystem",
+      "Monad Ecosystem",
+      "Base Native",
+      "MiCA-Compliant Stablecoin",
+      "Arc Ecosystem",
+      "GENIUS Act Compliant Stablecoin",
+      "Pharos Ecosystem",
+      "Elysium (Kinetiq) Ecosystem"
+    ]
+  },
+  "market": {
+    "priceUsd": 0.999553,
+    "marketCapUsd": 68825085858,
+    "fdvUsd": 68856911477,
+    "volume24hUsd": 39038182091,
+    "change24hPct": 0.02867,
+    "change7dPct": -0.02796,
+    "athUsd": 1.043,
+    "athChangePct": -4.20821,
+    "circulatingSupply": 68855987634.50749,
+    "totalSupply": 68887827543.30446,
+    "maxSupply": null
+  },
+  "history": {
+    "points": 169,
+    "volatilityPerStepPct": 0.014581890681007246,
+    "drawdownFrom7dHighPct": -0.09548755247303821,
+    "high7d": 1.0005463173560614,
+    "low7d": 0.9989751632373648
+  },
+  "peers": [
+    {
+      "id": "tether",
+      "symbol": "USDT",
+      "price": 0.999093,
+      "marketCap": 172517575284,
+      "change24h": 0.02982
+    },
+    {
+      "id": "usd-coin",
+      "symbol": "USDC",
+      "price": 0.999553,
+      "marketCap": 68825085858,
+      "change24h": 0.03516
+    },
+    {
+      "id": "usds",
+      "symbol": "USDS",
+      "price": 0.999843,
+      "marketCap": 6719515537,
+      "change24h": 0.00057
+    },
+    {
+      "id": "ethena-usde",
+      "symbol": "USDE",
+      "price": 0.998827,
+      "marketCap": 4811521361,
+      "change24h": -0.00442
+    },
+    {
+      "id": "dai",
+      "symbol": "DAI",
+      "price": 1,
+      "marketCap": 4254373469,
+      "change24h": 0.00701
+    }
+  ],
+  "onchain": null,
+  "solana": {
+    "mintInfo": {
+      "mintAuthority": "BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG",
+      "freezeAuthority": "7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar",
+      "decimals": 6,
+      "supplyRaw": "8232091475050239",
+      "supply": 8232091475.050239,
+      "program": "spl-token"
+    },
+    "holders": null
+  },
+  "flags": [
+    {
+      "level": "HIGH",
+      "flag": "Mint authority is still live — new supply can be minted",
+      "evidence": "mintAuthority = BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG (Solana RPC getAccountInfo)"
+    },
+    {
+      "level": "HIGH",
+      "flag": "Freeze authority is live — holder accounts can be frozen",
+      "evidence": "freezeAuthority = 7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar (Solana RPC getAccountInfo)"
+    },
+    {
+      "level": "OK",
+      "flag": "24h volume is 56.72% of market cap",
+      "evidence": "CoinGecko market_data total_volume / market_cap"
+    }
+  ],
+  "score": 40,
+  "verdict": "CAUTION — structural risk flags present",
+  "sources": [
+    {
+      "figure": "Mint -> CoinGecko coin id resolution",
+      "url": "https://api.coingecko.com/api/v3/coins/solana/contract/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "value": "usd-coin"
+    },
+    {
+      "figure": "Coin identity, categories, market data",
+      "url": "https://api.coingecko.com/api/v3/coins/usd-coin?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false&sparkline=false",
+      "value": "usd-coin"
+    },
+    {
+      "figure": "7d price history, volatility, drawdown",
+      "url": "https://api.coingecko.com/api/v3/coins/usd-coin/market_chart?vs_currency=usd&days=7",
+      "value": "169 points"
+    },
+    {
+      "figure": "Category id mapping (CoinGecko categories list)",
+      "url": "https://api.coingecko.com/api/v3/coins/categories/list",
+      "value": "859 categories"
+    },
+    {
+      "figure": "Same-category comparables (Stablecoins)",
+      "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&category=stablecoins&order=market_cap_desc&per_page=5&page=1",
+      "value": "tether, usd-coin, usds, ethena-usde, dai"
+    },
+    {
+      "figure": "Mint authority, freeze authority, decimals, supply (Solana RPC)",
+      "url": "https://api.mainnet-beta.solana.com #getAccountInfo",
+      "value": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+    }
+  ],
+  "notes": [
+    "CoinGecko Onchain endpoints require an API key (returned 401 without one in our tests on 5 Dec 2026). Set COINGECKO_API_KEY (free Demo key, or the complimentary Analyst key from the hackathon form) to enable pool-level data. Core memo below uses the keyless public API + Solana RPC.",
+    "Holder concentration unavailable: Solana RPC 403 for getTokenLargestAccounts"
+  ],
+  "attribution": "Market data powered by CoinGecko API. On-chain mint & holder data from Solana mainnet JSON-RPC."
+}
