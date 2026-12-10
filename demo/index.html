@@ -5,12 +5,23 @@ h1{font-size:1.7rem}.sub{color:#9fb3c8}.card{background:#121c30;border:1px solid
 code{background:#1c2a44;padding:.1rem .35rem;border-radius:4px;word-break:break-all}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}@media(max-width:640px){.grid{grid-template-columns:1fr}}
 .score{background:#ffb703;color:#111;padding:.15rem .55rem;border-radius:999px;font-weight:700}.lvl{font-weight:700;padding:.05rem .4rem;border-radius:4px}
 .lvl.high{background:#d90429;color:#fff}.lvl.medium{background:#ffb703;color:#111}.lvl.ok{background:#2a9d8f;color:#fff}
-table{border-collapse:collapse}td,th{border-bottom:1px solid #24344f;padding:.3rem .6rem;text-align:left}.src,.mint{color:#9fb3c8;font-size:.9rem}</style></head>
+table{border-collapse:collapse}td,th{border-bottom:1px solid #24344f;padding:.3rem .6rem;text-align:left}.src,.mint{color:#9fb3c8;font-size:.9rem}
+a{color:#7cc4ff}.nav{margin:.6rem 0 0}.nav a{display:inline-block;background:#1c2a44;border:1px solid #2e4468;border-radius:999px;padding:.35rem .9rem;margin:0 .4rem .4rem 0;text-decoration:none;font-weight:600}
+.how{background:#121c30;border:1px solid #24344f;border-radius:12px;padding:1rem 1.4rem;margin:1.2rem 0}.how li{margin:.3rem 0}</style></head>
 <body><main>
 <h1>🦎 LongTail Due-Diligence Agent</h1>
-<p class="sub">Give the agent a Solana mint address — it writes a due-diligence memo where <b>every number links to its source</b>:
-CoinGecko API for market data &amp; comparables, Solana mainnet RPC for mint/freeze authority and holder concentration.
-Built for the CoinGecko × Superteam <b>Long Tail</b> hackathon (AI Agents track). These cards are generated from real runs of the CLI agent — see <code>examples/</code> in the repo for the full memos.</p>
+<p class="sub"><b>Paste a Solana mint address → get a due-diligence memo in seconds.</b> The agent pulls live market data from the
+<b>CoinGecko API</b> and live mint/holder data from <b>Solana mainnet RPC</b>, applies deterministic risk rules, and writes a memo where
+<b>every number links to its source</b>. Built for the CoinGecko × Superteam <b>Long Tail</b> hackathon (AI Agents track) by
+<a href="https://x.com/Tegoonsz">@Tegoonsz</a>. The cards below are generated from real runs of the CLI agent.</p>
+<p class="nav"><a href="https://github.com/tegoons/longtail-due-diligence-agent">GitHub repo</a><a href="https://youtube.com/shorts/20gBEt4RKbw">Demo video (1:49)</a><a href="https://superteam.fun/earn/listing/long-tail-ai-agents-with-coingecko-data/">Superteam submission</a></p>
+<div class="how"><h3>How it works</h3><ol>
+<li><b>Resolve</b> — mint address → CoinGecko coin via <code>/coins/solana/contract/{mint}</code> (or pass a coin id directly).</li>
+<li><b>Gather</b> — CoinGecko market data, 7-day history, same-category comparables; Solana RPC mint account (mint/freeze authority, supply) + largest token accounts (holder concentration).</li>
+<li><b>Score</b> — deterministic rules: <code>score = max(0, 100 − 30×HIGH − 12×MEDIUM)</code>. HIGH = live mint authority, live freeze authority, top-10 accounts &gt;50% of supply. MEDIUM = top-10 &gt;25%, 24h volume &lt;1% of mcap, &gt;30% below 7-day high, no mcap reported.</li>
+<li><b>Write</b> — memo in Markdown / JSON / HTML with flags, evidence, and a Sources section listing every URL used. No invented numbers.</li>
+</ol>
+<p class="sub">BONK scores <b>100/100</b> (mint &amp; freeze authority revoked on-chain); USDC-on-Solana scores <b>40/100</b> because its issuer retains both authorities — the agent flags capabilities, humans judge issuers.</p></div>
 <section class="card">
   <h2>Bonk (BONK)</h2>
   <p class="mint">Mint: <code>DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263</code></p>
@@ -27,7 +38,7 @@ Built for the CoinGecko × Superteam <b>Long Tail</b> hackathon (AI Agents track
   </div>
   <h3>Risk flags</h3><ul><li><span class="lvl ok">OK</span> Mint authority is null — supply cannot be increased by a mint key</li><li><span class="lvl ok">OK</span> Freeze authority is null — accounts cannot be frozen by an authority</li><li><span class="lvl ok">OK</span> 24h volume is 26.20% of market cap</li></ul>
   <h3>Same-category comparables (CoinGecko)</h3><table><tr><th>Symbol</th><th>Price</th><th>MCap</th><th>24h</th></tr><tr><td>DOGE</td><td>$0.043412</td><td>$6,815,300,000</td><td>-20.27%</td></tr><tr><td>SHIB</td><td>$0.00000291</td><td>$1,715,100,000</td><td>-12.35%</td></tr><tr><td>PEPE</td><td>$0.00000296</td><td>$1,248,800,000</td><td>-6.27%</td></tr><tr><td>M</td><td>$0.4513</td><td>$1,040,600,000</td><td>-23.18%</td></tr><tr><td>币安人生</td><td>$0.47726</td><td>$477,370,000</td><td>7.83%</td></tr></table>
-  <p class="src">Full memo with source URLs: <code>examples/memo-bonk.md</code> · Generated 2026-12-05T19:14:00.610Z</p>
+  <p class="src">Full memo with source URLs: <a href="https://github.com/tegoons/longtail-due-diligence-agent/blob/main/examples/memo-bonk.md">examples/memo-bonk.md</a> · Generated 2026-12-05T19:14:00.610Z</p>
 </section>
 <section class="card">
   <h2>USDC (USDC)</h2>
@@ -45,8 +56,11 @@ Built for the CoinGecko × Superteam <b>Long Tail</b> hackathon (AI Agents track
   </div>
   <h3>Risk flags</h3><ul><li><span class="lvl high">HIGH</span> Mint authority is still live — new supply can be minted</li><li><span class="lvl high">HIGH</span> Freeze authority is live — holder accounts can be frozen</li><li><span class="lvl ok">OK</span> 24h volume is 56.72% of market cap</li></ul>
   <h3>Same-category comparables (CoinGecko)</h3><table><tr><th>Symbol</th><th>Price</th><th>MCap</th><th>24h</th></tr><tr><td>USDT</td><td>$0.99909</td><td>$172,520,000,000</td><td>0.03%</td></tr><tr><td>USDC</td><td>$0.99955</td><td>$68,825,000,000</td><td>0.04%</td></tr><tr><td>USDS</td><td>$0.99984</td><td>$6,719,500,000</td><td>0.00%</td></tr><tr><td>USDE</td><td>$0.99883</td><td>$4,811,500,000</td><td>-0.00%</td></tr><tr><td>DAI</td><td>$1</td><td>$4,254,400,000</td><td>0.01%</td></tr></table>
-  <p class="src">Full memo with source URLs: <code>examples/memo-usd-coin.md</code> · Generated 2026-12-05T19:15:13.086Z</p>
+  <p class="src">Full memo with source URLs: <a href="https://github.com/tegoons/longtail-due-diligence-agent/blob/main/examples/memo-usd-coin.md">examples/memo-usd-coin.md</a> · Generated 2026-12-05T19:15:13.086Z</p>
 </section>
-<p class="sub">Run it yourself: <code>node src/agent.js &lt;solana-mint | coingecko-id&gt; --out examples</code><br>
+<p class="sub">Run it yourself (Node ≥ 18, zero dependencies, no API key needed):<br>
+<code>git clone https://github.com/tegoons/longtail-due-diligence-agent.git</code><br>
+<code>node src/agent.js &lt;solana-mint | coingecko-id&gt; --out examples</code><br><br>
+<a href="https://github.com/tegoons/longtail-due-diligence-agent">← Back to the GitHub repo</a><br>
 Market data powered by CoinGecko API · On-chain data from Solana mainnet JSON-RPC · Not financial advice.</p>
 </main></body></html>

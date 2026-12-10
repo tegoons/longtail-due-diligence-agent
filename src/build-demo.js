@@ -32,7 +32,7 @@ const cards = memos.map((m) => {
   </div>
   <h3>Risk flags</h3><ul>${flags}</ul>
   ${peers ? `<h3>Same-category comparables (CoinGecko)</h3><table><tr><th>Symbol</th><th>Price</th><th>MCap</th><th>24h</th></tr>${peers}</table>` : ''}
-  <p class="src">Full memo with source URLs: <code>examples/memo-${esc(m.token.coinGeckoId || 'token')}.md</code> · Generated ${esc(m.generatedAt)}</p>
+  <p class="src">Full memo with source URLs: <a href="https://github.com/tegoons/longtail-due-diligence-agent/blob/main/examples/memo-${esc(m.token.coinGeckoId || 'token')}.md">examples/memo-${esc(m.token.coinGeckoId || 'token')}.md</a> · Generated ${esc(m.generatedAt)}</p>
 </section>`;
 }).join('\n');
 const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -42,14 +42,28 @@ h1{font-size:1.7rem}.sub{color:#9fb3c8}.card{background:#121c30;border:1px solid
 code{background:#1c2a44;padding:.1rem .35rem;border-radius:4px;word-break:break-all}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}@media(max-width:640px){.grid{grid-template-columns:1fr}}
 .score{background:#ffb703;color:#111;padding:.15rem .55rem;border-radius:999px;font-weight:700}.lvl{font-weight:700;padding:.05rem .4rem;border-radius:4px}
 .lvl.high{background:#d90429;color:#fff}.lvl.medium{background:#ffb703;color:#111}.lvl.ok{background:#2a9d8f;color:#fff}
-table{border-collapse:collapse}td,th{border-bottom:1px solid #24344f;padding:.3rem .6rem;text-align:left}.src,.mint{color:#9fb3c8;font-size:.9rem}</style></head>
+table{border-collapse:collapse}td,th{border-bottom:1px solid #24344f;padding:.3rem .6rem;text-align:left}.src,.mint{color:#9fb3c8;font-size:.9rem}
+a{color:#7cc4ff}.nav{margin:.6rem 0 0}.nav a{display:inline-block;background:#1c2a44;border:1px solid #2e4468;border-radius:999px;padding:.35rem .9rem;margin:0 .4rem .4rem 0;text-decoration:none;font-weight:600}
+.how{background:#121c30;border:1px solid #24344f;border-radius:12px;padding:1rem 1.4rem;margin:1.2rem 0}.how li{margin:.3rem 0}</style></head>
 <body><main>
 <h1>🦎 LongTail Due-Diligence Agent</h1>
-<p class="sub">Give the agent a Solana mint address — it writes a due-diligence memo where <b>every number links to its source</b>:
-CoinGecko API for market data &amp; comparables, Solana mainnet RPC for mint/freeze authority and holder concentration.
-Built for the CoinGecko × Superteam <b>Long Tail</b> hackathon (AI Agents track). These cards are generated from real runs of the CLI agent — see <code>examples/</code> in the repo for the full memos.</p>
+<p class="sub"><b>Paste a Solana mint address → get a due-diligence memo in seconds.</b> The agent pulls live market data from the
+<b>CoinGecko API</b> and live mint/holder data from <b>Solana mainnet RPC</b>, applies deterministic risk rules, and writes a memo where
+<b>every number links to its source</b>. Built for the CoinGecko × Superteam <b>Long Tail</b> hackathon (AI Agents track) by
+<a href="https://x.com/Tegoonsz">@Tegoonsz</a>. The cards below are generated from real runs of the CLI agent.</p>
+<p class="nav"><a href="https://github.com/tegoons/longtail-due-diligence-agent">GitHub repo</a><a href="https://youtube.com/shorts/20gBEt4RKbw">Demo video (1:49)</a><a href="https://superteam.fun/earn/listing/long-tail-ai-agents-with-coingecko-data/">Superteam submission</a></p>
+<div class="how"><h3>How it works</h3><ol>
+<li><b>Resolve</b> — mint address → CoinGecko coin via <code>/coins/solana/contract/{mint}</code> (or pass a coin id directly).</li>
+<li><b>Gather</b> — CoinGecko market data, 7-day history, same-category comparables; Solana RPC mint account (mint/freeze authority, supply) + largest token accounts (holder concentration).</li>
+<li><b>Score</b> — deterministic rules: <code>score = max(0, 100 − 30×HIGH − 12×MEDIUM)</code>. HIGH = live mint authority, live freeze authority, top-10 accounts &gt;50% of supply. MEDIUM = top-10 &gt;25%, 24h volume &lt;1% of mcap, &gt;30% below 7-day high, no mcap reported.</li>
+<li><b>Write</b> — memo in Markdown / JSON / HTML with flags, evidence, and a Sources section listing every URL used. No invented numbers.</li>
+</ol>
+<p class="sub">BONK scores <b>100/100</b> (mint &amp; freeze authority revoked on-chain); USDC-on-Solana scores <b>40/100</b> because its issuer retains both authorities — the agent flags capabilities, humans judge issuers.</p></div>
 ${cards}
-<p class="sub">Run it yourself: <code>node src/agent.js &lt;solana-mint | coingecko-id&gt; --out examples</code><br>
+<p class="sub">Run it yourself (Node ≥ 18, zero dependencies, no API key needed):<br>
+<code>git clone https://github.com/tegoons/longtail-due-diligence-agent.git</code><br>
+<code>node src/agent.js &lt;solana-mint | coingecko-id&gt; --out examples</code><br><br>
+<a href="https://github.com/tegoons/longtail-due-diligence-agent">← Back to the GitHub repo</a><br>
 Market data powered by CoinGecko API · On-chain data from Solana mainnet JSON-RPC · Not financial advice.</p>
 </main></body></html>`;
 fs.mkdirSync(path.join(root, 'demo'), { recursive: true });
